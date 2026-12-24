@@ -1,0 +1,62 @@
+[
+  {
+    "name": "الیکٹریشن",
+    "active": true
+  },
+  {
+    "name": "پلمبر",
+    "active": true
+  },
+  {
+    "name": "درزی",
+    "active": true
+  },
+  {
+    "name": "مستری",
+    "active": true
+  },
+  {
+    "name": "بڑھئی",
+    "active": true
+  },
+  {
+    "name": "پینٹر",
+    "active": true
+  },
+  {
+    "name": "ویلڈر",
+    "active": true
+  },
+  {
+    "name": "مکینک",
+    "active": true
+  },
+  {
+    "name": "اے سی / فریج مکینک",
+    "active": true
+  },
+  {
+    "name": "کمپیوٹر / موبائل ریپئر",
+    "active": true
+  },
+  {
+    "name": "حجام",
+    "active": true
+  },
+  {
+    "name": "ٹائل / ماربل کاریگر",
+    "active": true
+  },
+  {
+    "name": "موٹر سائیکل مکینک",
+    "active": true
+  },
+  {
+    "name": "کار مکینک",
+    "active": true
+  },
+  {
+    "name": "گھریلو صفائی",
+    "active": true
+  }
+]
