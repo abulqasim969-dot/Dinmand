@@ -1,0 +1,44 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+    }
+
+    match /workers/{workerId} {
+      allow read: if resource.data.status == 'approved' || isAdmin();
+
+      allow create: if request.resource.data.keys().hasAll([
+        'name', 'phone', 'province', 'district', 'city', 'skill', 'status', 'createdAt'
+      ]) && request.resource.data.status == 'pending';
+
+      allow update, delete: if isAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /bookings/{bookingId} {
+      allow create: if request.resource.data.keys().hasAll([
+        'workerId', 'workerName', 'customerName', 'customerPhone', 'status', 'createdAt'
+      ]);
+
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /admins/{adminId} {
+      allow read: if signedIn() && request.auth.uid == adminId;
+      allow write: if false;
+    }
+  }
+}
